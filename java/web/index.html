@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#171731" />
+  <title>Trackr — Application Command Center</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark"><i></i><i></i><i></i></span><b>trackr</b></a>
+      <div class="workspace"><span class="avatar">ME</span><span><b>My workspace</b><small>Application search</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">Workspace</div>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="applications"><span class="nav-icon">▤</span>Applications <em id="nav-count">0</em></button>
+        <button class="nav-item" data-view="followups"><span class="nav-icon">◌</span>Follow-ups <em id="follow-count">0</em></button>
+        <button class="nav-item" data-view="analytics"><span class="nav-icon">⌁</span>Analytics</button>
+      </nav>
+      <div class="sidebar-foot"><div class="tip"><span>✦</span><div><b>Make the next move easy.</b><p>Track every opportunity and keep momentum between steps.</p></div></div><small><i class="online"></i> Private workspace · Java 21</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb">My workspace <span>/</span> <b id="crumb-view">Overview</b></div><div class="top-actions"><button class="theme-toggle" id="theme-toggle">◐ <span>Dark</span></button><button class="icon-button" id="notify">♧<i></i></button><span class="top-avatar">ME</span></div></header>
+      <div class="content">
+        <section class="hero"><div><div class="eyebrow"><i></i><span id="today"></span></div><h1>Keep every opportunity moving.</h1><p>Your applications, deadlines, and follow-ups — in one calm workspace.</p></div><button class="primary" id="add-open">＋ Add application</button></section>
+        <section class="metrics"><article class="metric"><div><span>Total applications</span><b id="total">0</b><small class="positive">↗ <span id="month-note">Active search</span></small></div><strong class="metric-symbol purple">▤</strong></article><article class="metric"><div><span>Active pipeline</span><b id="active">0</b><small>Across current stages</small></div><strong class="metric-symbol blue">◎</strong></article><article class="metric"><div><span>Response rate</span><b id="response">0%</b><small class="positive">↗ Healthy signal</small></div><strong class="metric-symbol violet">↗</strong></article><article class="metric attention"><div><span>Needs attention</span><b id="attention">0</b><small class="warning">• <span id="urgent-label">0 deadline</span> · <span id="stale-label">0 stale</span></small></div><strong class="metric-symbol apricot">!</strong></article></section>
+        <section class="insight"><span class="insight-icon">✦</span><div><b>Your next move is clear.</b><span id="insight-text">Loading your pipeline signal…</span></div><button data-view-link="followups">Review follow-ups ↗</button></section>
+        <div id="view-root"></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="app-modal"><form method="dialog" id="app-form"><div class="modal-head"><div><small>NEW OPPORTUNITY</small><h2>Add application</h2></div><button value="cancel" class="close">×</button></div><label>Company or hackathon<input name="company" required placeholder="e.g. Swiggy" /></label><label>Role / program<input name="role" required placeholder="e.g. Frontend Engineer Intern" /></label><label>Portal link<input name="portalUrl" type="url" placeholder="https://careers.example.com/role" /></label><div class="form-grid"><label>Source<select name="source"><option>Off-campus</option><option>Referral</option><option>Campus portal</option><option>Hackathon</option><option>LinkedIn</option></select></label><label>Next deadline<input type="date" name="deadline" required /></label></div><label>Referral / contact <span class="optional">optional</span><input name="referralStatus" placeholder="e.g. Priya S. or No referral" /></label><div class="modal-actions"><button value="cancel" class="secondary">Cancel</button><button value="default" class="primary">Add to tracker ↗</button></div></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
