@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Trackr Java Server",
+			"type": "shell",
+			"command": "java",
+			"args": [
+				"java/TrackrServer.java"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

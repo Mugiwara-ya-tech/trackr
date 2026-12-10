@@ -4,7 +4,6 @@ import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
-import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,10 +22,19 @@ import java.util.stream.Collectors;
 
 public class TrackrServer {
     private static final int PORT = Integer.parseInt(System.getenv().getOrDefault("PORT", "3000"));
-    private static final Path DATA_FILE = Path.of("java", "data", "applications.csv");
-    private static final Path WEB_ROOT = Path.of("java", "web");
+    private static final Path PROJECT_DIRECTORY = locateProjectDirectory();
+    private static final Path DATA_FILE = PROJECT_DIRECTORY.resolve("data").resolve("applications.csv");
+    private static final Path WEB_ROOT = PROJECT_DIRECTORY.resolve("web");
     private static final DateTimeFormatter DATE = DateTimeFormatter.ISO_LOCAL_DATE;
     private static final Tracker tracker = new Tracker(DATA_FILE);
+
+    private static Path locateProjectDirectory() {
+        Path workingDirectory = Path.of("").toAbsolutePath().normalize();
+        for (Path candidate : List.of(workingDirectory, workingDirectory.resolve("java"))) {
+            if (Files.isDirectory(candidate.resolve("web"))) return candidate;
+        }
+        throw new IllegalStateException("Could not find the Trackr web directory from " + workingDirectory);
+    }
 
     public static void main(String[] args) throws Exception {
         tracker.load();
@@ -169,7 +177,6 @@ public class TrackrServer {
         void save() throws IOException { Files.createDirectories(file.getParent()); Files.writeString(file, exportCsv()); }
         private void seed() { add(new Application(nextId(), "Atlassian", "Software Engineer Intern", "Referral", "https://atlassian.com", ApplicationStatus.INTERVIEW, LocalDate.now().plusDays(2), LocalDate.now().minusDays(3), "Priya S.")); add(new Application(nextId(), "Google", "STEP Intern — SWE", "Campus portal", "https://careers.google.com", ApplicationStatus.OA_PENDING, LocalDate.now(), LocalDate.now().minusDays(6), "—")); add(new Application(nextId(), "Razorpay", "Product Engineering Intern", "Off-campus", "https://razorpay.com/jobs", ApplicationStatus.APPLIED, LocalDate.now().plusDays(14), LocalDate.now().minusDays(13), "—")); add(new Application(nextId(), "Microsoft", "Explore Program", "Hackathon", "https://careers.microsoft.com", ApplicationStatus.APPLIED, LocalDate.now().plusDays(7), LocalDate.now().minusDays(15), "Arjun K.")); add(new Application(nextId(), "Zomato", "Backend Engineering Intern", "LinkedIn", "https://zomato.com/careers", ApplicationStatus.OFFER, LocalDate.now(), LocalDate.now().minusDays(4), "—")); add(new Application(nextId(), "Zepto", "SDE Intern", "Off-campus", "https://zepto.com/careers", ApplicationStatus.REJECTED, LocalDate.now().minusDays(5), LocalDate.now().minusDays(9), "—")); }
         private String csv(String value) { return "\"" + value.replace("\"", "\"\"") + "\""; }
-        private String unquote(String value) { return value.replaceAll("^\"|\"$", "").replace("\"\"", "\""); }
         private List<String> parseCsvLine(String line) {
             List<String> values = new ArrayList<>();
             StringBuilder current = new StringBuilder();
